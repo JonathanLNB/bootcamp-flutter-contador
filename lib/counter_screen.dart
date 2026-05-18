@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 
 class CounterScreen extends StatelessWidget {
   int count = 0;
@@ -7,26 +7,47 @@ class CounterScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text("Counter Screen")),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+    return CupertinoPageScaffold(
+      navigationBar: CupertinoNavigationBar(
+        middle: Text("Counter Screen"),
+      ),
+      child: SafeArea(
+        child: Stack(
           children: [
-            Text(
-              "$count",
-              style: TextStyle(fontSize: 160, fontWeight: FontWeight.w100),
+            Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    "$count",
+                    style: TextStyle(fontSize: 160, fontWeight: FontWeight.w100),
+                  ),
+                  Text('Click', style: TextStyle(fontSize: 25)),
+                ],
+              ),
             ),
-            Text('Click', style: TextStyle(fontSize: 25)),
+            Positioned(
+              bottom: 20,
+              right: 16,
+              child: CupertinoButton(
+                onPressed: () {
+                  count++;
+                  print("Count $count");
+                },
+                padding: EdgeInsets.zero,
+                child: Container(
+                  width: 56,
+                  height: 56,
+                  decoration: BoxDecoration(
+                    color: CupertinoColors.activeGreen,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(CupertinoIcons.plus, color: CupertinoColors.white),
+                ),
+              ),
+            ),
           ],
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          count++;
-          print("Count ${count}");
-        },
-        child: Icon(Icons.plus_one_rounded),
       ),
     );
   }
