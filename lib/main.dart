@@ -1,4 +1,3 @@
-import 'package:contador/counter_screen.dart';
 import 'package:contador/counter_screen_state.dart';
 import 'package:flutter/material.dart';
 
